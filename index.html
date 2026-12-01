@@ -56,10 +56,13 @@
             margin: 10px 0;
         }
 
-        h2 {
+        .p5 {
             color: #ffffff;
             font-family: sans-serif;
             text-align: center;
+            padding: 0 20px;
+            display: block;
+            margin: 10px 0;
         }
 
         h2 {
@@ -83,7 +86,8 @@
             border-radius: 8px;
         }
 
-        #timer {
+        #timer,
+        #timer2 {
             color: #ffffff;
             font-family: sans-serif;
             text-align: center;
@@ -141,7 +145,18 @@
         <p class="p4">Before my birthday, you made me cry and made me felt the happiest boy ever because you showed light and gave me joy on my day!</p>
         <p class="p4">I remember you said you hate October, but I wish to change all that you hate into everything that you love.</p>
         <p class="p4">After everything that happened, I continue to love you more and more each day!!</p>
+        <h2>November 19, 2026</h2>
+        <div class="image-row">
+            <img src ="image 18.jpg" alt="Description 18">
+            <img src ="image 19.jpg" alt="Description 19">
+            <img src ="image 20.jpg" alt="Description 20">
+        </div>
+        <p class ="p5">This month of November is the month where I am most sure.</p>
+        <p class ="p5">This is the month where everything would change, where we would take our relationship to the next level.</p>
+        <p class ="p5">This is where I went all out to show you how much I love you and how I want you to be a part of my life.</p>
+        <p class ="p5">Only regret I have here in this month is that we didnt have any pictures of us together, kumbaga enjoying the moment nga.</p>
 
+        <div id="timer2"></div>
         <div id="timer"></div>
 
         <p class="p3">This is an ongoing project and memory of our time together, kada good pic natin, ilalagay ko dito.</p>
@@ -150,18 +165,24 @@
 
         <script>
             const startDate = new Date("August 2, 2026 21:46:00");
+            const startDate2 = new Date("November 19, 2026 17:37:00");
 
-            function updateTimer() {
-                const now = new Date();
-                let diff = now - startDate;
+            function formatDiff(start) {
+                const diff = new Date() - start;
 
                 const days = Math.floor(diff / (1000 * 60 * 60 * 24));
                 const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
                 const minutes = Math.floor((diff / (1000 * 60)) % 60);
                 const seconds = Math.floor((diff / 1000) % 60);
 
+                return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            }
+
+            function updateTimer() {
+                document.getElementById('timer2').textContent =
+                    `${formatDiff(startDate2)} together as a couple`;
                 document.getElementById('timer').textContent =
-                    `${days}d ${hours}h ${minutes}m ${seconds}s together`;
+                    `${formatDiff(startDate)} together`;
             }
 
             updateTimer();
